@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tools</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loadingOverlay" style="display: none;">
+    <div class="loader"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       FULL-SCREEN SLIDE-UP MODAL — this sheet IS the page.
+       It slides up on load and hosts the List Card UI, one
+       card per row from the "Tools" sheet.
+  ═══════════════════════════════════════ -->
+  <div class="modal-overlay fullscreen-overlay" id="storeModal" style="display: none;">
+    <div class="modal-box fullscreen-slide-box">
+      <div class="store-header">
+        <h1 class="title">Quick Tools</h1>
+      </div>
+      <div class="list-card-container" id="productList"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-overlay" id="productModal" style="display: none; align-items: center; justify-content: center; padding: 20px;">
+    <div class="modal-box register-box product-detail-box">
+      <div class="modal-header">
+        <div class="product-modal-title">
+          <img id="pmImage" class="pm-icon-img" alt="">
+          <span id="pmName" class="pm-name"></span>
+        </div>
+        <button class="close-modal" onclick="closeProductModal()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <p class="modal-subtitle" id="pmDescription"></p>
+
+      <div class="price-container">
+        <span class="price" id="pmPrice"></span>
+        <span class="initial-price" id="pmInitialPrice"></span>
+      </div>
+
+      <!-- Quantity Box: only shown when QTY column = Y/YES for this row -->
+      <div class="quantity-box" id="pmQuantityBox" style="display: none; justify-content: flex-start;">
+        <button class="qty-btn" onclick="changeProductQty(-1)"><span class="material-symbols-outlined">remove</span></button>
+        <input type="number" id="pmQtyInput" class="qty-input" min="1" value="1" oninput="onQtyInputChange()">
+        <button class="qty-btn" onclick="changeProductQty(1)"><span class="material-symbols-outlined">add</span></button>
+      </div>
+
+      <div class="summary-box" id="pmTotalBox" style="display: none; margin-top: 14px;"></div>
+
+      <!-- VERIFIED USER DETAILS (shown after phone check / registration) -->
+      <div id="pmUserDetails" class="details-card verified-card" style="display: none; margin-top: 16px;">
+        <div class="verified-badge">
+          <span class="material-symbols-outlined">verified</span>
+          Profile Verified
+        </div>
+        <div class="info-row">
+          <span class="label">Full Name</span>
+          <span id="pmConfirmName" class="value"></span>
+        </div>
+        <div class="info-row" style="margin-top: 12px;">
+          <span class="label">Phone Number</span>
+          <span id="pmConfirmPhone" class="value"></span>
+        </div>
+      </div>
+
+      <button id="pmProceedBtn" class="checkout-btn" style="width: 100%; margin-top: 18px;" onclick="handleProductCheckout()">
+        Proceed
+        <span class="material-symbols-outlined btn-icon">arrow_forward</span>
+      </button>
+      <button id="pmDispatchBtn" class="checkout-btn dispatch-btn" style="width: 100%; margin-top: 18px; display: none;" onclick="confirmAndDispatchProduct()">
+        Proceed to WhatsApp
+        <span class="material-symbols-outlined btn-icon">send</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PHONE VERIFICATION MODAL — copied exactly from the template -->
+  <div class="modal-overlay" id="phoneCheckModal" style="display: none; align-items: center; justify-content: center; padding: 20px;">
+    <div class="modal-box register-box">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span class="material-symbols-outlined modal-icon">phone_iphone</span>
+          Verify Profile
+        </div>
+        <button class="close-modal" onclick="closePhoneCheckModal()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <p class="modal-subtitle">Please enter your phone number to proceed with checkout.</p>
+
+      <div class="form-group">
+        <label for="checkPhone">Phone Number <span class="required">*</span></label>
+        <input type="tel" id="checkPhone" placeholder="At least 11 digits">
+        <span class="validation-msg" id="checkPhoneValidationMsg">Must contain at least 11 digits.</span>
+      </div>
+
+      <button class="checkout-btn" style="width: 100%; margin-top: 20px;" onclick="verifyPhoneProceed()">
+        Continue
+        <span class="material-symbols-outlined btn-icon">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- REGISTRATION MODAL — copied exactly from the template -->
+  <div class="modal-overlay" id="registerModal" style="display: none; align-items: center; justify-content: center; padding: 20px;">
+    <div class="modal-box register-box">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span class="material-symbols-outlined modal-icon">person_add</span>
+          Member Registration
+        </div>
+        <button class="close-modal" onclick="closeRegistrationModal()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <p class="modal-subtitle">You need a registered profile to submit orders.</p>
+
+      <div class="form-group">
+        <label for="regName">Full Name <span class="required">*</span></label>
+        <input type="text" id="regName" placeholder="At least 3 characters">
+        <span class="validation-msg" id="nameValidationMsg">Must be at least 3 characters.</span>
+      </div>
+
+      <div class="form-group" style="margin-top: 14px;">
+        <label for="regPhone">Phone Number <span class="required">*</span></label>
+        <input type="tel" id="regPhone" placeholder="At least 11 digits (e.g. 08012345678)">
+        <span class="validation-msg" id="phoneValidationMsg">Must contain at least 11 digits.</span>
+      </div>
+
+      <button class="checkout-btn" style="width: 100%; margin-top: 20px;" onclick="submitRegistration()">
+        Save Details & Proceed
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

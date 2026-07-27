@@ -1,0 +1,235 @@
+/* ═══════════════════════════════════════
+   RESET & GLOBAL DESIGN SYSTEM
+   (colors, fonts & radii copied from the Vicky Wears template)
+═══════════════════════════════════════ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden; /* the full-screen sheet owns all scrolling */
+}
+
+body {
+  background: #FFFAE1; /* 60% Dominant Color, same as template */
+  font-family: 'Nunito', sans-serif;
+  color: #111111;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════
+   MODAL FOUNDATION (copied behavior from template)
+═══════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex; z-index: 9999;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.modal-title { font-size: 18px; font-weight: 900; color: #111; display: flex; align-items: center; gap: 8px; }
+.modal-icon { font-size: 22px; color: #111; }
+.modal-subtitle { font-size: 13px; color: #666; margin-bottom: 18px; line-height: 1.4; }
+.close-modal {
+  width: 32px; height: 32px; border: none; border-radius: 50%;
+  background: #F0F0F0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; color: #333;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════
+   THE FULL-SCREEN SLIDE-UP MODAL (this sheet IS the page)
+═══════════════════════════════════════ */
+.fullscreen-overlay {
+  align-items: flex-end;
+  padding: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.fullscreen-slide-box {
+  background: #FFFAE1;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  height: 100vh;
+  height: 100dvh;
+  border-radius: 28px 28px 0 0;
+  padding: 28px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 -8px 30px rgba(0,0,0,0.15);
+}
+.modal-overlay.open .fullscreen-slide-box { transform: translateY(0); }
+
+.store-header {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+
+.title {
+  color: #000000;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* ═══════════════════════════════════════
+   LIST CARD UI (one card per Tools sheet row)
+═══════════════════════════════════════ */
+.list-card-container {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 2px 24px;
+}
+
+.list-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+  border: 1px solid rgba(0,0,0,0.03);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.list-card:active { transform: scale(0.98); }
+
+.list-card-img {
+  width: 56px; height: 56px;
+  border-radius: 50%; /* rounded product thumbnail */
+  object-fit: cover;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.list-card-name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 800;
+  color: #111;
+  min-width: 0;
+}
+
+.list-card-arrow { color: #bbbbbb; font-size: 22px; flex-shrink: 0; }
+
+.empty-state { text-align: center; padding: 60px 20px; font-weight: 800; color: #666; }
+.empty-state .material-symbols-outlined { font-size: 48px; color: #AAA; display: block; margin: 0 auto 10px; }
+
+/* ═══════════════════════════════════════
+   PRODUCT DETAIL MODAL (centered scale-in modal)
+═══════════════════════════════════════ */
+.register-box {
+  background: #FFFFFF; width: 100%; max-width: 480px;
+  border-radius: 24px; padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  transform: scale(0.92); transition: transform 0.25s ease;
+}
+.modal-overlay.open .register-box { transform: scale(1); }
+
+.product-detail-box { max-height: 85vh; overflow-y: auto; }
+
+.product-modal-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pm-icon-img {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+.pm-name { font-size: 17px; font-weight: 900; color: #111; line-height: 1.25; }
+
+.price-container { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+.price { color: #0a8a0a; font-size: 20px; font-weight: 900; }
+.initial-price { text-decoration: line-through; color: #aaa; font-size: 13px; }
+
+.quantity-box { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 14px; }
+.qty-btn {
+  width: 32px; height: 32px; border: none; border-radius: 8px;
+  background: #FF0004; color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.qty-input {
+  width: 56px; text-align: center; font-weight: 900; font-size: 15px;
+  border: 1.5px solid #E2E2E2; border-radius: 8px; padding: 8px 4px;
+  font-family: 'Nunito', sans-serif; outline: none;
+}
+.qty-input::-webkit-outer-spin-button, .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qty-input { -moz-appearance: textfield; }
+
+.summary-box { background: #FFFAE1; padding: 14px 16px; border-radius: 14px; font-size: 15px; font-weight: 800; border: 1px solid rgba(0,0,0,0.06); }
+
+/* ═══════════════════════════════════════
+   VERIFIED USER CARD (copied styling from template)
+═══════════════════════════════════════ */
+.details-card { background: #FFFFFF; border-radius: 20px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #EEEEEE; }
+.verified-card { background: #FFFAE1; border: 1px solid #111111; padding: 16px; }
+.verified-badge { font-size: 11px; font-weight: 900; color: #0a8a0a; margin-bottom: 12px; text-transform: uppercase; display: flex; align-items: center; gap: 4px; }
+.info-row { display: flex; flex-direction: column; }
+.info-row .label { font-size: 11px; color: #777; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.5px; }
+.info-row .value { font-size: 16px; font-weight: 900; color: #111; }
+
+/* ═══════════════════════════════════════
+   BUTTONS & FORMS (copied from template)
+═══════════════════════════════════════ */
+.checkout-btn {
+  background: #FF0004; color: #FFFFFF; border: none; border-radius: 12px;
+  font-weight: 900; font-family: 'Nunito', sans-serif; cursor: pointer;
+  text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 14px; font-size: 15px;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.checkout-btn:active { opacity: 0.88; transform: scale(0.98); }
+.dispatch-btn { background: #0a8a0a; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.form-group label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #555; }
+.form-group input { padding: 12px 14px; border: 1.5px solid #E2E2E2; border-radius: 12px; font-family: 'Nunito', sans-serif; font-weight: 700; outline: none; transition: border-color 0.2s; }
+.form-group input:focus { border-color: #000000; }
+.required { color: #FF0004; }
+.validation-msg { font-size: 11px; color: #FF0004; display: none; margin-top: 2px; }
+
+/* ═══════════════════════════════════════
+   LOADER & UTILITIES
+═══════════════════════════════════════ */
+#loadingOverlay { position: fixed; z-index: 999999; inset: 0; background: rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; }
+.loader { border: 5px solid #F3F3F3; border-top: 5px solid #FF0004; border-radius: 50%; width: 44px; height: 44px; animation: spin 0.8s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg);} 100% { transform: rotate(360deg);} }
